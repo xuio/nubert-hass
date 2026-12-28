@@ -1,11 +1,11 @@
 {
   "domain": "nubert",
   "name": "Nubert",
-  "version": "0.0.1",
-  "documentation": "https://github.com/homeassistant/nubert",
-  "dependencies": ["bluetooth"],
+  "version": "0.1.0",
+  "documentation": "https://github.com/xuio/nubert-hass",
+  "dependencies": ["bluetooth", "webhook"],
   "codeowners": ["@xuio"],
-  "requirements": ["bleak>=2.0.0"],
+  "requirements": ["bleak>=2.0.0", "bleak-retry-connector>=3.0.0"],
   "config_flow": true,
   "bluetooth": [
     {

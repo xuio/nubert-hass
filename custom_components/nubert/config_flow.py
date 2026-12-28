@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
+import voluptuous as vol
 from homeassistant.components import bluetooth
 from homeassistant.components.bluetooth import (  # type: ignore
     BluetoothServiceInfo,
@@ -10,9 +11,8 @@ from homeassistant.components.bluetooth import (  # type: ignore
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_ADDRESS, CONF_NAME
 from homeassistant.helpers import selector
-import voluptuous as vol
 
-from .const import DOMAIN, ADV_UUIDS
+from .const import ADV_UUIDS, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -65,6 +65,15 @@ class NubertConfigFlow(ConfigFlow, domain=DOMAIN):
             }
         )
         return self.async_show_form(step_id="bluetooth_confirm", data_schema=schema)
+
+    async def async_step_import(self, user_input: dict[str, Any]) -> ConfigFlowResult:
+        """Register the explicitly selected desk unit, preserving existing entries."""
+        address = user_input[CONF_ADDRESS]
+        await self.async_set_unique_id(address, raise_on_progress=False)
+        self._abort_if_unique_id_configured()
+        return self.async_create_entry(
+            title=user_input[CONF_NAME], data={CONF_ADDRESS: address}
+        )
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
